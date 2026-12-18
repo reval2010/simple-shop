@@ -11,8 +11,7 @@ def tambah_produk(name: str = Body(), price: int = Body(), stock: int = Body()):
         "stock": stock
     }
     
-
-@app.get("/product/search") # API SEARCHING PRODUK
+@app.get("/product") # API SEARCHING PRODUK
 def cari_produk(name: str, limit: int):
     return {
         "name": name,

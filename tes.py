@@ -37,8 +37,28 @@ def tambah_produk():
                 break
 
 
-
-
+def cari_produk():
+    while True:
+        try:
+            name = input("Name : ")
+            limit = int(input("Limit : "))
+        except ValueError:
+            print("Input hanya angka")
+        else:
+            par = {
+                "name": name,
+                "limit": limit
+            }
+            try:
+                res = requests.get(api("/product"), params=par)
+            except Exception as e:
+                print(e)
+            else:
+                data = res.json()
+                print(f"STATUS CODE : {res.status_code}")
+                print(f"RESPONSE : {json.dumps(data, indent=4)}")
+                break
+cari_produk()
 
 
 
