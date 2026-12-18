@@ -17,3 +17,11 @@ def cari_produk(name: str, limit: int):
         "name": name,
         "limit": limit
     }
+
+@app.put("/product") # API UPDATE PRODUK
+def update_produk(name_up: str = Body(), price_up: int = Body(), stock_up: int = Body()):
+    return {
+        "name": name_up,
+        "price": price_up,
+        "stock": stock_up
+    }

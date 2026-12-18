@@ -25,7 +25,7 @@ def tambah_produk():
                 "stock": stock
             }
             try:
-                res = requests.post(api("/product"), json=data)
+                res = requests.post(api("/product"), json=data, timeout=5)
             except Exception as e:
                 print(e)
             else:
@@ -50,7 +50,7 @@ def cari_produk():
                 "limit": limit
             }
             try:
-                res = requests.get(api("/product"), params=par)
+                res = requests.get(api("/product"), params=par, timeout=5)
             except Exception as e:
                 print(e)
             else:
@@ -58,7 +58,31 @@ def cari_produk():
                 print(f"STATUS CODE : {res.status_code}")
                 print(f"RESPONSE : {json.dumps(data, indent=4)}")
                 break
-cari_produk()
+
+
+def update_product():
+    while True:
+        try:
+            name_update = input("Name Update : ")
+            price_update = int(input("Price Update : "))
+            stock_update = int(input("Stock Update : "))
+        except ValueError:
+            print("Masukan input yang benar")
+        else:
+            data = {
+                "name_up": name_update,
+                "price_up": price_update,
+                "stock_up": stock_update
+            }
+            try:
+                res = requests.put(api("/product"), json=data, timeout=5)
+            except Exception as e:
+                print(e)
+            else:
+                data = res.json()
+                print(f"STATUS CODE : {res.status_code}")
+                print(f"RESPONSE : {json.dumps(data, indent=4)}")
+update_product()
 
 
 
