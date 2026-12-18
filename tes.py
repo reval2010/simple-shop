@@ -82,8 +82,25 @@ def update_product():
                 data = res.json()
                 print(f"STATUS CODE : {res.status_code}")
                 print(f"RESPONSE : {json.dumps(data, indent=4)}")
-update_product()
+                break
 
+
+def delete_product():
+    while True:
+        try:
+            id = int(input("Id Product : "))
+        except ValueError:
+            print("Input hanya angka")
+        else:
+            try:
+                res = requests.delete(api("/product"), json=id, timeout=5)
+            except Exception as e:
+                print(e)
+            else:
+                dt = res.json()
+                print(f"STATUS CODE : {res.status_code}")
+                print(f"RESPONSE : {json.dumps(dt, indent=4)}")
+delete_product()
 
 
 def main():
