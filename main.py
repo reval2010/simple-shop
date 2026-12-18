@@ -30,7 +30,7 @@ def update_produk(name_up: str = Body(), price_up: int = Body(), stock_up: int =
     
 
 @app.delete("/product") # API DELETE PRODUCT
-def delete_produk(produk_id: int = Body()):
+def delete_produk(id: int = Body(embed=True)):
     return {
         "messege": f"Data id {id} Berhasil di hapus",
         "id": id

@@ -92,15 +92,18 @@ def delete_product():
         except ValueError:
             print("Input hanya angka")
         else:
+            data = {
+                "id": id
+            }
             try:
-                res = requests.delete(api("/product"), json=id, timeout=5)
+                res = requests.delete(api("/product"), json=data, timeout=5)
             except Exception as e:
                 print(e)
             else:
                 dt = res.json()
                 print(f"STATUS CODE : {res.status_code}")
                 print(f"RESPONSE : {json.dumps(dt, indent=4)}")
-delete_product()
+                break
 
 
 def main():
@@ -118,3 +121,10 @@ def main():
                 print("Inputan tidak boleh lebih dari 4")
             elif inputan == 1:
                 tambah_produk()
+            elif inputan == 2:
+                cari_produk()
+            elif inputan == 3:
+                update_product()
+            elif inputan == 4:
+                delete_product()
+main()
