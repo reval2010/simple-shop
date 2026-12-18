@@ -1,10 +1,40 @@
 import sqlite3
 import requests
+import json
 
 DB_PATH = "/sdcard/FILE_DATABASE/DATABASE_PRODUCT_FASTAPI/databaseProductFastapi.sqlite"
-API_URL = "http://127.0.0.1:8000/product/search"
+BASE_URL = "http://127.0.0.1:8000"
+
+def api(path):
+    return "http://127.0.0.1:8000" + path
 
 
+
+def tambah_produk():
+    while True:
+        try:
+            name = input("Product Name : ")
+            price = int(input("Product Price : "))
+            stock = int(input("Product Stock : "))
+        except ValueError:
+            print("Input Hanya angka")
+        else:
+            data = {
+                "name": name,
+                "price": price,
+                "stock": stock
+            }
+            try:
+                res = requests.post(api("/product"), json=data)
+            except Exception as e:
+                print(e)
+            else:
+                data = res.json()
+                print(f"STATUS CODE : {res.status_code}")
+                print(f"NAME : {name}")
+                print(f"PRICE : {price}")
+                print(f"STOCK : {stock}")
+                break
 
 
 
@@ -25,4 +55,5 @@ def main():
         else:
             if inputan > 4:
                 print("Inputan tidak boleh lebih dari 4")
-            
+            elif inputan == 1:
+                tambah_produk()

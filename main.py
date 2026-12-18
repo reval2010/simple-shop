@@ -1,10 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Body
 
 
 app = FastAPI()
 
 @app.post("/product") # API TAMBAH PRODUK
-def tambah_produk(name: str, price: int, stock: int):
+def tambah_produk(name: str = Body(), price: int = Body(), stock: int = Body()):
     return {
         "name": name,
         "price": price,
